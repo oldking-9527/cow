@@ -1,0 +1,15 @@
+name: Docker-To-Tar
+on: workflow_dispatch
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save
+        run: |
+          docker pull zhayujie/chatgpt-on-wechat:latest
+          docker save zhayujie/chatgpt-on-wechat:latest -o chatgpt.tar
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-docker-image
+          path: chatgpt.tar
